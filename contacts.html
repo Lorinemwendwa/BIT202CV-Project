@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contacts Page</title>
+    <style>
+        body {
+            background-color: #f0f8ff;
+            font-family: Arial, sans-serif;
+            color: #333;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        .contact-form {
+            width: 350px;
+        }
+
+        input, textarea {
+         width: 100%;
+            padding: 8px;
+            margin-bottom: 12px;
+            border: 1px solid brown;
+            border-radius: 3px;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            padding: 8px 18px;
+            border: none;
+            cursor: pointer;
+        }
+         nav a {
+            margin-right: 20px;
+            color: darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="experience.html">Personal experience</a>
+    <a href="hobbies.html">Hobbies</a>
+    <a href="contacts.html">Contacts</a>
+</nav>
+
+<h1>CONTACTS</h1>
+<p><b>Phone Number:</b> 0791677224</p>
+<p><b>Email Address:</b> mwendwalorine@gmail.com</p>
+<p><b>Location:</b> Kenya</p>
+
+<a href="mailto:yourname@gmail.com">Email me</a>
+
+<hr>
+
+<h2>Send Me a Message</h2>
+
+<form id="contactForm" novalidate
+ action="mailto:yourname@gmail.com"
+ method="post" 
+ enctype="text/plain"
+ class="contact-form">
+
+    <label>Enter your Name:</label><br>
+    <input type="text" id="name" name="name"
+    value="Kiambati Lorine Mwendwa" required>
+
+    <label>E-mail address:</label><br>
+    <input type="email" id="email" name="email"
+     value="mwendwalorine@gmail.com" required>
+
+    <label>Message Subject:</label><br>
+    <input type="text" id="subject" name="subject"
+     value="BIT 202" required>
+
+    <label>Enter your Message:</label><br>
+    <textarea id="message" name="message"
+    rows="8" required></textarea>
+
+    <input type="checkbox" name="Copy" value="Yes"
+           style="width:auto;">
+    E-mail a copy of this message to your own address.
+
+    <br><br>
+
+    <button type="submit" id="sendBtn">Send</button>
+   <script>
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let subject = document.getElementById("subject").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    if (name === "" || email === "" || subject === "" || message === "") {
+
+        alert("Please fill in all the required fields!");
+
+    } else {
+
+        alert("Thank you " + name + "! Your message has been received.");
+
+        document.getElementById("contactForm").reset();
+
+    }
+
+});
+
+</script>
+</form>
+
+<hr>
+
+<footer>
+    <p style="color:green;">
+&copy; 2026 My Website. All Rights Reserved.
+    </p>
+</footer>
